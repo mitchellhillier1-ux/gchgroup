@@ -1,0 +1,71 @@
+
+---
+import Layout from "../components/Layout.astro";
+import { SITE } from "../components/SiteConfig.ts";
+---
+<Layout>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Construction Consulting that Delivers</h1>
+      <p class="lead">
+        Family-owned for 10+ years, {'}SITE.name{'} provides project management and coordination that keeps builds on time and on budget.
+      </p>
+      <p style="margin-top:1rem;">
+        <a class="btn" href="/contact">Request a Consultation</a>
+      </p>
+      <p class="subtle">Serving owners, builders, and developers across residential and commercial projects.</p>
+    </div>
+  </section>
+  <section class="section wrap">
+    <h2>Services</h2>
+    <div class="grid">
+      <article class="card"><div class="pad">
+        <h3>Project Management</h3>
+        <p>Schedule control, budgeting, reporting, stakeholder updates, and risk management.</p>
+      </div></article>
+      <article class="card"><div class="pad">
+        <h3>Project Coordination</h3>
+        <p>Trade coordination, RFIs/submittals, site logistics, and documentation.</p>
+      </div></article>
+      <article class="card"><div class="pad">
+        <h3>Owner’s Representation</h3>
+        <p>From pre-construction through closeout to protect scope, cost, and quality.</p>
+      </div></article>
+    </div>
+  </section>
+  <section class="section wrap">
+    <h2>Selected Work</h2>
+    <article class="card"><div class="pad">
+      <h3>Midtown Office Renovation</h3>
+      <p>12-month schedule delivered in 10 months; 4.2% under budget. Scope: GC coordination, weekly owner updates, risk register.</p>
+    </div></article>
+  </section>
+  <section class="section wrap">
+    <h2>What Clients Say</h2>
+    <blockquote class="card"><div class="pad">
+      “{'}SITE.name{'} kept our project moving and gave us visibility every step of the way.”
+      <footer>— Director of Construction, Regional Developer</footer>
+    </div></blockquote>
+  </section>
+  <section class="section wrap">
+    <h2>Service Area</h2>
+    <p class="subtle">We serve clients across Canada. If you're outside this area, contact us and we'll see how we can help.</p>
+    <div class="card"><div class="pad">
+      <div style="position:relative; padding-top:56.25%; overflow:hidden; border-radius:12px;">
+        <iframe title="Service area map" src="https://www.google.com/maps?q=Canada&output=embed" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" loading="lazy"></iframe>
+      </div>
+    </div></div>
+  </section>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"GCH Consulting",
+    "url":"https://gchgroupconsulting.ca",
+    "logo":"https://gchgroupconsulting.ca/assets/icons/logo.png",
+    "telephone":"+1 (555) 555-5555",
+    "contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"consulting@gchgroup.co"}],
+    "areaServed":"Canada"
+  }
+  </script>
+</Layout>

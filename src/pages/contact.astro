@@ -1,0 +1,44 @@
+
+---
+import Layout from "../components/Layout.astro";
+import { SITE } from "../components/SiteConfig.ts";
+const hasFormspree = SITE.formspreeId && SITE.formspreeId !== "REPLACE_WITH_FORMSPREE_ID";
+const mailto = "mailto:" + SITE.email;
+---
+<Layout title={"Contact — " + SITE.name} description={"Contact " + SITE.name + " at " + SITE.email + "."}>
+  <section class="wrap section">
+    <h1>Contact</h1>
+    {hasFormspree ? (
+      <>
+        <p>Use the form below or reach us directly at <a href={mailto}>{SITE.email}</a>.</p>
+        <form id="contact-form" action={"https://formspree.io/f/" + SITE.formspreeId} method="POST">
+          <label>
+            <span>Name</span>
+            <input required name="name" autocomplete="name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input required type="email" name="email" autocomplete="email" />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea required name="message" rows="6"></textarea>
+          </label>
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </>
+    ) : (
+      <>
+        <p><strong>Quick setup needed:</strong> add your Formspree ID in <code>src/components/SiteConfig.ts</code> to enable the contact form.</p>
+        <p>Meanwhile, email us at <a href={mailto}>{SITE.email}</a>{SITE.phone !== "REPLACE_WITH_YOUR_PHONE" ? <> or call <a href={"tel:" + SITE.phone}>{SITE.phone}</a></> : null}.</p>
+      </>
+    )}
+
+    <div class="card" style="margin-top:1rem;"><div class="pad">
+      <p><strong>Prefer email or phone?</strong></p>
+      <p>Email: <a href={mailto}>{SITE.email}</a></p>
+      <p>Phone: {SITE.phone === "REPLACE_WITH_YOUR_PHONE" ? <em>Add your number in SiteConfig.ts</em> : <a href={"tel:" + SITE.phone}>{SITE.phone}</a>}</p>
+      <p class="subtle">We’ll only use your details to respond to your inquiry.</p>
+    </div></div>
+  </section>
+</Layout>
